@@ -33,7 +33,7 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeRepository, Employe
         final String fieldName = "name";
         Page<Employee> employees;
         if (!ObjectUtils.isEmpty(query)) {
-            employees = employeeRepository.findAllByNameLikeAsc(query, PageRequest.of(0, limit, Sort.by(fieldName).ascending()));
+            employees = employeeRepository.findAllByNameLikeAsc(query, PageRequest.of(0, limit));
         } else {
             employees = employeeRepository.findAll(PageRequest.of(0, limit, Sort.by(fieldName).ascending()));
         }
@@ -62,6 +62,11 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeRepository, Employe
         employee.setOrganizationId(employeeDto.getOrganizationId());
         employee.setDepartmentId(employeeDto.getDepartmentId());
         return employeeMapper.toDto(employee);
+    }
+
+    @Override
+    public String getEntityClassName() {
+        return Employee.class.getSimpleName();
     }
 
 }

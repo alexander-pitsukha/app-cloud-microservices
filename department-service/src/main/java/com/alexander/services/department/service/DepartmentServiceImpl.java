@@ -33,7 +33,7 @@ public class DepartmentServiceImpl extends ServiceImpl<DepartmentRepository, Dep
         final String fieldName = "name";
         Page<Department> departments;
         if (!ObjectUtils.isEmpty(query)) {
-            departments = departmentRepository.findAllByNameLikeAsc(query, PageRequest.of(0, limit, Sort.by(fieldName).ascending()));
+            departments = departmentRepository.findAllByNameLikeAsc(query, PageRequest.of(0, limit));
         } else {
             departments = departmentRepository.findAll(PageRequest.of(0, limit, Sort.by(fieldName).ascending()));
         }
@@ -59,6 +59,11 @@ public class DepartmentServiceImpl extends ServiceImpl<DepartmentRepository, Dep
         department.setName(departmentDto.getName());
         department.setOrganizationId(departmentDto.getOrganizationId());
         return departmentMapper.toDto(department);
+    }
+
+    @Override
+    public String getEntityClassName() {
+        return Department.class.getSimpleName();
     }
 
 }

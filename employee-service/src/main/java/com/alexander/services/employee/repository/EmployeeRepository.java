@@ -13,7 +13,7 @@ import java.util.List;
 @Repository
 public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
-    @Query("select e from Employee e where e.name like ?1%")
+    @Query("select e from Employee e where e.name like ?1% order by e.name")
     Page<Employee> findAllByNameLikeAsc(String query, Pageable pageable);
 
     @Query("select e from Employee e where e.departmentId = :departmentId")

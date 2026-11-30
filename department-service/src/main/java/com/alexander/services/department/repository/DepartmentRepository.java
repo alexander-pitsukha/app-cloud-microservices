@@ -13,7 +13,7 @@ import java.util.List;
 @Repository
 public interface DepartmentRepository extends JpaRepository<Department, Long> {
 
-    @Query("select d from Department d where d.name like ?1%")
+    @Query("select d from Department d where d.name like ?1% order by d.name")
     Page<Department> findAllByNameLikeAsc(String query, Pageable pageable);
 
     @Query("select d from Department d where d.organizationId = :organizationId")

@@ -13,13 +13,8 @@ import org.mapstruct.MappingConstants;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface UserMapper extends BaseMapper<User, UserDto> {
 
-    @Mapping(target = "id", source = "user.id")
-    UserDto toDto(User user);
-
     @Mapping(target = "users", ignore = true)
     RoleDto toDto(Role role);
-
-    User toEntity(UserDto userDto);
 
     @Mapping(target = "role", ignore = true)
     @Mapping(target = "password", ignore = true)

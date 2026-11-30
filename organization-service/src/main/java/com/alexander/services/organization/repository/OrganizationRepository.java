@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface OrganizationRepository extends JpaRepository<Organization, Long> {
 
-    @Query("select o from Organization o where o.name like ?1%")
+    @Query("select o from Organization o where o.name like ?1% order by o.name")
     Page<Organization> findAllByNameLikeAsc(String query, Pageable pageable);
 
 }

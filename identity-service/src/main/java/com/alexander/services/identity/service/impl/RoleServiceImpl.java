@@ -34,7 +34,7 @@ public class RoleServiceImpl extends ServiceImpl<RoleRepository, RoleMapper, Rol
         final String fieldName = "name";
         Page<Role> roles;
         if (!ObjectUtils.isEmpty(query)) {
-            roles = roleRepository.findAllByNameLikeAsc(query, PageRequest.of(0, limit, Sort.by(fieldName).ascending()));
+            roles = roleRepository.findAllByNameLikeAsc(query, PageRequest.of(0, limit));
         } else {
             roles = roleRepository.findAll(PageRequest.of(0, limit, Sort.by(fieldName).ascending()));
         }
@@ -47,6 +47,11 @@ public class RoleServiceImpl extends ServiceImpl<RoleRepository, RoleMapper, Rol
         Role role = roleRepository.findById(id).orElseThrow();
         role.setName(roleDto.getName());
         return roleMapper.toDto(role);
+    }
+
+    @Override
+    public String getEntityClassName() {
+        return Role.class.getSimpleName();
     }
 
 }

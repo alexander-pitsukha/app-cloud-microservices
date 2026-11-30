@@ -19,4 +19,6 @@ public interface Service<D extends AbstractLongIdentifiableDto, P, L extends Col
 
     void deleteById(I id);
 
+    String getEntityClassName();
+
 }

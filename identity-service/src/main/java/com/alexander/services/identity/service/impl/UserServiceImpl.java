@@ -106,7 +106,7 @@ public class UserServiceImpl extends ServiceImpl<UserRepository, UserMapper, Use
         final String fieldName = "username";
         Page<User> users;
         if (!ObjectUtils.isEmpty(query)) {
-            users = userRepository.findAllByNameLikeAsc(query, PageRequest.of(0, limit, Sort.by(fieldName).ascending()));
+            users = userRepository.findAllByNameLikeAsc(query, PageRequest.of(0, limit));
         } else {
             users = userRepository.findAll(PageRequest.of(0, limit, Sort.by(fieldName).ascending()));
         }
@@ -293,6 +293,11 @@ public class UserServiceImpl extends ServiceImpl<UserRepository, UserMapper, Use
         passwordRepository.deleteByUserId(id);
         auditLoginRepository.deleteByUserId(id);
         userRepository.deleteById(id);
+    }
+
+    @Override
+    public String getEntityClassName() {
+        return User.class.getSimpleName();
     }
 
     private boolean isPasswordRecentlyUsed(User user, String rawPassword) {

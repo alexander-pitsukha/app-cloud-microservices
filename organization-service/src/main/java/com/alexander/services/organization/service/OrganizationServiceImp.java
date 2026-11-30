@@ -33,7 +33,7 @@ public class OrganizationServiceImp extends ServiceImpl<OrganizationRepository, 
         final String fieldName = "name";
         Page<Organization> organizations;
         if (!ObjectUtils.isEmpty(query)) {
-            organizations = organizationRepository.findAllByNameLikeAsc(query, PageRequest.of(0, limit, Sort.by(fieldName).ascending()));
+            organizations = organizationRepository.findAllByNameLikeAsc(query, PageRequest.of(0, limit));
         } else {
             organizations = organizationRepository.findAll(PageRequest.of(0, limit, Sort.by(fieldName).ascending()));
         }
@@ -47,6 +47,11 @@ public class OrganizationServiceImp extends ServiceImpl<OrganizationRepository, 
         organization.setName(organizationDto.getName());
         organization.setAddress(organizationDto.getAddress());
         return organizationMapper.toDto(organization);
+    }
+
+    @Override
+    public String getEntityClassName() {
+        return Organization.class.getSimpleName();
     }
 
 }

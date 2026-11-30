@@ -28,14 +28,14 @@ public abstract class ServiceImpl<R extends JpaRepository<E, Long>, M extends Ba
 
     @Override
     public D findById(Long id) {
-        var entity = repository.findById(id).orElseThrow();
+        E entity = repository.findById(id).orElseThrow();
         return mapper.toDto(entity);
     }
 
     @Transactional
     @Override
     public D save(D dto) {
-        var entity = mapper.toEntity(dto);
+        E entity = mapper.toEntity(dto);
         entity = repository.save(entity);
         return mapper.toDto(entity);
     }

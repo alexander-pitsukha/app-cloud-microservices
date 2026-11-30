@@ -14,7 +14,7 @@ import java.util.Optional;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    @Query("select u from User u where u.username like ?1%")
+    @Query("select u from User u where u.username like ?1% order by u.username")
     Page<User> findAllByNameLikeAsc(String query, Pageable pageable);
 
     @Query("select u from User u where u.email = :email")
