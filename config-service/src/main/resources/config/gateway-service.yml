@@ -47,9 +47,11 @@ spring:
               uri: lb://employee-service
               predicates:
                 - Path=/employee/**
-              filters:
-                - AuthenticationFilter
-                - RewritePath=/employee/(?<path>.*), /$\{path}
+                - name: AuthenticationFilter
+                - name: RewritePath
+                  args:
+                    regexp: /identity/(?<path>.*)
+                    replacement: /$\{path}
             - id: department-service
               uri: lb://department-service
               predicates:
