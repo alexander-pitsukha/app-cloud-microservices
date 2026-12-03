@@ -37,8 +37,11 @@ spring:
               predicates:
                 - Path=/identity/**
               filters:
-                - AuthenticationFilter
-                - RewritePath=/identity/(?<path>.*), /$\{path}
+                - name: AuthenticationFilter
+                - name: RewritePath
+                  args:
+                    regexp: /identity/(?<path>.*)
+                    replacement: /$\{path}
                 - name: CircuitBreaker
                   args:
                     name: identity-service-circuit-breaker
@@ -48,22 +51,31 @@ spring:
               predicates:
                 - Path=/employee/**
               filters:
-                - AuthenticationFilter
-                - RewritePath=/employee/(?<path>.*), /$\{path}
+                - name: AuthenticationFilter
+                - name: RewritePath
+                  args:
+                    regexp: /employee/(?<path>.*)
+                    replacement: /$\{path}
             - id: department-service
               uri: lb://department-service
               predicates:
                 - Path=/department/**
               filters:
-                - AuthenticationFilter
-                - RewritePath=/department/(?<path>.*), /$\{path}
+                - name: AuthenticationFilter
+                - name: RewritePath
+                  args:
+                    regexp: /department/(?<path>.*)
+                    replacement: /$\{path}
             - id: organization-service
               uri: lb://organization-service
               predicates:
                 - Path=/organization/**
               filters:
-                - AuthenticationFilter
-                - RewritePath=/organization/(?<path>.*), /$\{path}
+                - name: AuthenticationFilter
+                - name: RewritePath
+                  args:
+                    regexp: /organization/(?<path>.*)
+                    replacement: /$\{path}
           httpclient:
             connect-timeout: 10000
             response-timeout: 60s
