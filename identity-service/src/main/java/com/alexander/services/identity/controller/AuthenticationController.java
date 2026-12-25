@@ -40,10 +40,10 @@ public class AuthenticationController {
     @PostMapping("signin")
     public ResponseEntity<TokenResponse> signIn(@RequestBody @Validated AuthRequest authRequest) {
         log.info("Authentication sign in");
+        userCache.removeUserFromCache(authRequest.getEmail());
         Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(authRequest.getEmail(), authRequest.getPassword()));
         SecurityContextHolder.getContext().setAuthentication(authentication);
         UserDto userDto = userService.userSignIn(authRequest.getEmail());
-        userCache.removeUserFromCache(userDto.getEmail());
         return ResponseEntity.ok(tokenService.createTokenResponse(userDto.getId()));
     }
 
